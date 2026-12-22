@@ -1,89 +1,13 @@
 "use client";
-
 import { motion } from "framer-motion";
 
 const experiences = [
-  {
-    role: "Software Developer",
-    company: "Bettercode Technologies Pvt Ltd",
-    period: "June 2025 – Present",
-    type: "Remote",
-    logo: "/bettercode-logo.png", // Potential path if user adds it
-    responsibilities: [
-      "Building and maintaining scalable web applications using React.js, JavaScript, and modern UI frameworks.",
-      "Integrating RESTful APIs and optimizing performance through code enhancements to ensure fast data flow.",
-      "Collaborating in Agile teams and participating in code reviews to maintain high-quality user experiences.",
-      "Leveraging AI-assisted development tools like Cursor and Replit to boost coding efficiency and project delivery."
-    ]
-  }
+  { role: "AI Full Stack Developer", company: "Aviansoft Pvt. Ltd.", period: "September 2026 – Present", points: ["Built 17 n8n workflows with AI integrations for CarOnPhone research and data entry.", "Reduced new car-launch data collection from about half a day to at most 10 minutes per launch.", "Automated launch detection, new variant discovery, and extraction of specifications, features, safety, prices, and colours.", "Built a competitor launch watcher that runs every two hours, a brand price update workflow, Gemini content workflows, and admin webhooks for offers, sales, and service costs."] },
+  { role: "Software Developer", company: "Bettercode Technologies Pvt Ltd", period: "June 2025 – July 2026", points: ["Built React applications and backend services using Node.js and Python.", "Integrated REST APIs and built AI features and automation workflows.", "Deployed applications using Vercel and Render, with GitHub Actions for CI/CD."] }
 ];
 
-const BetterCodeLogo = () => (
-  <div className="flex items-center font-bold text-lg select-none italic tracking-tight">
-    <span className="text-[#3a5a40]">a-bettercode</span>
-    <span className="text-[#fca311] not-italic ml-0.5 tracking-tighter">{`>>`}</span>
-  </div>
-);
-
 export default function Experience() {
-  return (
-    <section id="experience" className="py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="flex items-center gap-4 mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold">Experience</h2>
-          <div className="h-px bg-border flex-grow max-w-[300px]" />
-        </div>
-
-        <div className="space-y-12">
-          {experiences.map((exp, idx) => (
-            <motion.div 
-              key={idx}
-              className="relative"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <div className="border-l-2 border-border/20 ml-2 pb-8 pl-8">
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
-                  <div className="flex items-start gap-5">
-                    {/* Logo Section */}
-                    <div className="flex-shrink-0 mt-1">
-                       <div className="bg-zinc-900/50 border border-zinc-800 p-2.5 rounded-xl shadow-sm backdrop-blur-sm">
-                          <BetterCodeLogo />
-                       </div>
-                    </div>
-                    
-                    {/* Role Info */}
-                    <div className="pt-0.5">
-                      <h3 className="text-2xl font-bold text-foreground leading-tight">{exp.role}</h3>
-                      <p className="text-zinc-400 font-medium mt-1">{exp.company}</p>
-                    </div>
-                  </div>
-
-                  <div className="text-muted-foreground text-[12px] font-mono bg-zinc-900/80 border border-zinc-800 px-4 py-2 rounded-full w-fit shadow-sm">
-                    {exp.period} | {exp.type}
-                  </div>
-                </div>
-                
-                <ul className="space-y-3 text-zinc-400">
-                  {exp.responsibilities.map((resp, i) => (
-                    <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
-                      <span className="text-primary mt-1.5 h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0" />
-                      {resp}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
+ return <section id="experience" className="py-20"><motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><p className="studio-eyebrow">03 / THE JOURNEY</p><h2 className="mt-4 mb-10 text-3xl font-semibold tracking-tight md:text-4xl">Experience that ships.</h2><div className="space-y-4">{experiences.map((exp) => <article key={exp.company} className="studio-panel grid gap-6 p-7 md:grid-cols-[1fr_1.2fr] md:p-9"><div>{exp.company === "Aviansoft Pvt. Ltd." && <img src="/aviansoft-logo.jpg" alt="Aviansoft logo" className="mb-5 h-14 w-14 rounded-xl border border-white/10 object-cover" />}{exp.company === "Bettercode Technologies Pvt Ltd" && <div aria-label="Bettercode logo" className="mb-5 inline-flex items-center rounded-xl border border-white/10 bg-zinc-900/50 px-3 py-2 text-lg font-bold italic tracking-tight"><span className="text-[#789e82]">a-bettercode</span><span className="not-italic text-[#fca311]">&gt;&gt;</span></div>}<p className="text-xs uppercase tracking-widest text-cyan-300">{exp.period}</p><h3 className="mt-4 text-2xl font-semibold">{exp.role}</h3><p className="mt-2 text-zinc-400">{exp.company}</p></div><ul className="space-y-3 text-sm leading-relaxed text-zinc-400">{exp.points.map(point => <li key={point} className="flex gap-3"><span className="text-cyan-300">↗</span>{point}</li>)}</ul></article>)}</div></motion.div></section>;
 }
+
+

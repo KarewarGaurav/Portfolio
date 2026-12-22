@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { Globe, Github, Play, ArrowRight, X, Volume2, VolumeX, Maximize, Minimize, Pause, Sparkles } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { Globe, Play, ArrowRight, X, Volume2, VolumeX, Maximize, Minimize, Pause, Sparkles } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Tooltip from "@mui/material/Tooltip";
@@ -287,6 +287,7 @@ function VideoModal({ src, title, onClose }: { src: string; title: string; onClo
 export function ProjectCard({ project, idx }: { project: Project; idx: number }) {
   const [isHovered, setIsHovered] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   return (
     <>
@@ -301,15 +302,20 @@ export function ProjectCard({ project, idx }: { project: Project; idx: number })
       </AnimatePresence>
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 45, rotateX: 6 }}
+        whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: idx * 0.1 }}
+        transition={{ duration: 0.6, delay: idx * 0.08 }}
+        style={{ perspective: 1000 }}
       >
-        <Card className="flex flex-col h-full bg-white/[0.01] backdrop-blur-xl border-white/[0.08] hover:border-white/[0.15] transition-all duration-500 overflow-hidden group rounded-3xl hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+        <Card className="studio-project flex flex-col h-full bg-white/[0.01] backdrop-blur-xl border-white/[0.08] hover:border-white/[0.15] transition-all duration-500 overflow-hidden group rounded-3xl hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
           <StyledTooltip title={project.video ? "Click to Watch Demo" : "Project Preview"} arrow placement="top">
             <div
-              className={`h-[240px] w-full ${project.coverImage ? '' : project.imagePlaceholder || 'bg-zinc-900'} flex items-center justify-center relative overflow-hidden cursor-pointer`}
+              className={`h-[240px] w-full ${project.coverImage ? '' : project.imagePlaceholder || 'bg-zinc-900'} flex items-center justify-center relative overflow-hidden ${project.video ? 'cursor-pointer' : ''}`}
+              role={project.video ? "button" : undefined}
+              tabIndex={project.video ? 0 : undefined}
+              aria-label={project.video ? `Watch ${project.title} demo` : undefined}
+              onKeyDown={(event) => { if (project.video && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); setModalOpen(true); } }}
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
               onClick={() => project.video && setModalOpen(true)}
@@ -317,11 +323,12 @@ export function ProjectCard({ project, idx }: { project: Project; idx: number })
               {project.coverImage && (
                 <img
                   src={project.coverImage}
-                  alt={`${project.title} preview`}
+                  alt={project.imageAlt || `${project.title} preview`}
                   className="absolute inset-0 w-full h-full object-cover object-top"
                   draggable={false}
                 />
               )}
+              {project.illustration && <span className="absolute bottom-3 right-3 z-30 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-medium text-white">Illustration</span>}
               {project.video && (
                 <div className="absolute top-4 right-4 z-30 px-3 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center gap-2 group-hover:bg-white/20 transition-colors">
                   <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
@@ -389,17 +396,22 @@ export function ProjectCard({ project, idx }: { project: Project; idx: number })
                     <Globe size={20} />
                   </a>
                 )}
-                {project.github && (
-                  <a href={project.github} target="_blank" rel="noreferrer" className="hover:text-zinc-100 transition-colors">
-                    <Github size={20} />
-                  </a>
-                )}
               </div>
             </div>
 
             <p className="text-[15px] text-zinc-400 leading-relaxed mb-4">
               {project.description}
             </p>
+
+            {project.demos && (
+              <div className="flex flex-wrap gap-2 mb-5">
+                {project.demos.map((demo) => (
+                  <a key={demo.url} href={demo.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-100 hover:bg-zinc-800 transition-colors">
+                    <Play size={14} /> {demo.label} <span className="sr-only">(opens in Google Drive)</span>
+                  </a>
+                ))}
+              </div>
+            )}
 
             {project.points && (
               <ul className="mb-6 space-y-2">
@@ -438,17 +450,7 @@ export function ProjectCard({ project, idx }: { project: Project; idx: number })
                 <span className="text-[13px] font-semibold whitespace-nowrap">{project.status.label}</span>
               </div>
 
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2 text-[14px] font-medium text-zinc-100 hover:text-white transition-colors bg-transparent hover:bg-zinc-800/50 px-4 py-2 rounded-full border border-zinc-800"
-                >
-                  View Repo <ArrowRight size={16} />
-                </a>
-              )}
-              {!project.github && project.website && (
+              {project.website && (
                 <a
                   href={project.website}
                   target="_blank"

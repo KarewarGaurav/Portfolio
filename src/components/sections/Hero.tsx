@@ -1,50 +1,30 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, FileText } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { useRef } from "react";
 
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, -65]);
+  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35]);
   return (
-    <section id="hero" className="min-h-[70vh] flex flex-col justify-center items-start pt-12 text-zinc-100">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <h2 className="text-secondary-foreground text-sm md:text-base font-normal tracking-widest uppercase mb-4">
-          Hi, my name is
-        </h2>
-        <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-foreground mb-4">
-          Gaurav Karewar.
-        </h1>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-muted-foreground mb-6 leading-tight">
-          I build production ready AI systems with LLMs.
-        </h1>
-
-        <p className="text-xs md:text-sm font-medium tracking-wide text-zinc-400 mb-2">
-          <span className="text-[#FF4D4D]">AI Full Stack Engineer</span>
-          <span className="mx-2 text-zinc-600">|</span>
-          <span className="text-[#A855F7]">AI Agents, RAG, Automation, LLM Integration</span>
-        </p>
-
-        <div className="flex flex-wrap gap-4 mt-8">
-          <a href="#contact" className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/50 hover:bg-zinc-800 transition-all group">
-            <Mail className="text-lg text-[#FF4D4D] group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-medium text-zinc-100">Get in Touch</span>
-          </a>
-          <a href="https://github.com/KarewarGaurav" target="_blank" rel="noreferrer" className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/50 hover:bg-zinc-800 transition-all group">
-            <Github className="text-lg text-[#ffffff] group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-medium text-zinc-100">GitHub</span>
-          </a>
-          <a href="https://www.linkedin.com/in/gaurav-karewar" target="_blank" rel="noreferrer" className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/50 hover:bg-zinc-800 transition-all group">
-            <Linkedin className="text-lg text-[#0A66C2] group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-medium text-zinc-100">LinkedIn</span>
-          </a>
-          <a href="/Resume%20AI.pdf" target="_blank" rel="noreferrer" className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/50 hover:bg-zinc-800 transition-all group">
-            <FileText className="text-lg text-[#A855F7] group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-medium text-zinc-100">Resume / CV</span>
-          </a>
+    <section ref={sectionRef} id="hero" className="flex min-h-[85vh] flex-col justify-center pt-36 pb-20">
+      <motion.div style={reduceMotion ? undefined : { y, opacity }}>
+        <p className="studio-eyebrow"><span className="studio-dot" /> AI FULL STACK DEVELOPER</p>
+        <h1 className="hero-depth mt-7 text-5xl font-semibold tracking-[-0.05em] text-white sm:text-7xl">Hi, I’m Gaurav Karewar.</h1>
+        <p className="mt-4 max-w-4xl text-3xl font-medium leading-[1.15] tracking-[-0.04em] text-zinc-400 sm:text-5xl">I build AI systems and applications that make work simpler.</p>
+        <p className="mt-7 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">From AI agents and n8n automation to full-stack products, I turn ideas into practical tools people can use.</p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <a href="#projects" className="studio-primary">See my work <ArrowDownRight size={17} /></a>
+          <a href="/Resume%20AI.pdf" target="_blank" rel="noreferrer" className="studio-secondary">Resume <ArrowUpRight size={17} /></a>
+          <a href="#contact" className="studio-secondary">Get in touch <ArrowDownRight size={17} /></a>
+        </div>
+        <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-white/10 pt-6">
+          <div><p className="text-2xl font-semibold text-white">17</p><p className="mt-1 text-xs text-zinc-400">automation workflows built</p></div>
+          <div><p className="text-2xl font-semibold text-white">≤ 10 min</p><p className="mt-1 text-xs text-zinc-400">car-launch data collection</p></div>
         </div>
       </motion.div>
     </section>

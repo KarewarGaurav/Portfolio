@@ -1,42 +1,5 @@
 "use client";
-
 import { motion } from "framer-motion";
-
 export default function About() {
-  return (
-    <section id="about" className="py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="flex items-center gap-4 mb-6">
-          <h2 className="text-2xl md:text-3xl font-bold">About Me</h2>
-          <div className="h-px bg-border flex-grow max-w-[300px]" />
-        </div>
-        
-        <div className="text-muted-foreground text-lg leading-relaxed max-w-3xl space-y-6">
-          <p>
-            I build <span className="text-foreground font-medium">AI systems</span> and full stack applications.
-          </p>
-          <p>
-            I work on AI agents, RAG systems, and automation workflows using LLMs. I use tools like n8n and LangChain to automate tasks and build real world systems.
-          </p>
-          <p>
-            I build end to end applications using React, Node.js, and Python. I design APIs, manage data flow, and deploy applications to production.
-          </p>
-          <p>
-            I have experience integrating LLMs, vector databases, and external APIs to create scalable and reliable AI features.
-          </p>
-          <p>
-            I also use AI tools like Cursor and Claude Code to speed up development, improve debugging, and ship faster.
-          </p>
-          <p>
-            My focus is on building practical systems that automate workflows, reduce manual work, and solve real problems.
-          </p>
-        </div>
-      </motion.div>
-    </section>
-  );
+ return <section id="about" className="py-20"><motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} className="grid gap-8 border-t border-white/10 pt-10 md:grid-cols-[.7fr_1.3fr]"><div><p className="studio-eyebrow">01 / THE APPROACH</p><h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Built for the<br />real world.</h2></div><div className="space-y-5 text-lg leading-relaxed text-zinc-400"><p>I’m Gaurav, an AI full-stack developer who enjoys turning complex processes into useful, reliable systems.</p><p>From n8n workflows and RAG assistants to React applications and APIs, I connect the pieces that help teams spend less time on repetitive work and more time moving forward.</p></div></motion.div></section>;
 }

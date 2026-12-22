@@ -17,16 +17,7 @@ export default function Home() {
         <Skills />
         <Projects />
         <Experience />
-        <div className="grid grid-cols-1 mb-6">
-          <Education />
-          <div className="flex justify-center mt-6 items-center w-full h-full">
-            <img 
-              src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark" 
-              alt="Programming Quote" 
-              className="h-auto object-contain"
-            />
-          </div>
-        </div>
+        <Education />
         <Contact />
       </main>
       <footer className="w-full py-8 border-t border-border mt-auto">
@@ -38,3 +29,4 @@ export default function Home() {
     </div>
   );
 }
+

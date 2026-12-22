@@ -29,7 +29,7 @@ import {
   SiReact, SiJavascript, SiHtml5, SiTailwindcss, SiBootstrap, 
   SiPython, SiFirebase, SiPostgresql, SiExpress, SiGoogle, 
   SiOpenai, SiReplit, SiGit, SiGithub, SiPostman, SiNodedotjs,
-  SiVercel, SiRender, SiGithubactions, SiLinux, SiTypescript
+  SiVercel, SiRender, SiGithubactions, SiLinux, SiTypescript, SiFastapi, SiSupabase
 } from "react-icons/si";
 import { FaDatabase, FaHeart, FaCss3Alt, FaServer } from "react-icons/fa";
 import { FaWandMagicSparkles, FaLink } from "react-icons/fa6";
@@ -69,6 +69,9 @@ const skillCategories = [
     title: "Full Stack Development",
     skills: [
       { name: "React", icon: SiReact, color: "#61DAFB" },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      { name: "FastAPI", icon: SiFastapi, color: "#05998B" },
+      { name: "Supabase", icon: SiSupabase, color: "#3ECF8E" },
       { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
       { name: "Express.js", icon: SiExpress, color: "#ffffff" },
       { name: "Python", icon: SiPython, color: "#3776AB" },
@@ -91,6 +94,7 @@ const skillCategories = [
     skills: [
       { name: "Cursor", icon: CursorLogo, color: "#ffffff" },
       { name: "Claude Code", icon: ClaudeLogo, color: "#D97757" },
+      { name: "Codex", icon: SiOpenai, color: "#10A37F" },
       { name: "Replit", icon: SiReplit, color: "#F26207" },
       { name: "Lovable", icon: FaHeart, color: "#FF4D4D" },
       { name: "Git", icon: SiGit, color: "#F05032" },

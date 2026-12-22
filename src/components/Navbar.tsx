@@ -56,14 +56,12 @@ export function Navbar() {
               {link.name}
             </Link>
           ))}
-          <ModeToggle />
           <VisitorCounter />
         </nav>
 
         {/* Mobile menu button */}
         <div className="md:hidden flex items-center gap-4">
-          <ModeToggle />
-          <button className="text-foreground p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <button aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} aria-expanded={mobileMenuOpen} className="text-foreground p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -90,3 +88,4 @@ export function Navbar() {
     </header>
   );
 }
+
